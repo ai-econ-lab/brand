@@ -8,8 +8,8 @@ apart from each other.
 
 - `_brand.yml` — colours (navy `#232b65` institutional identity + Okabe-Ito
   colour-blind-safe data palette), typography (system font stacks, no
-  Google Fonts, so app cold starts don't pay for three font requests), and
-  the logo reference. Mirrors the palette already defined in
+  Google Fonts), and the logo reference. Mirrors the palette already
+  defined in
   [`ai-econ-lab.github.io`](https://github.com/ai-econ-lab/ai-econ-lab.github.io)'s
   `assets/styles.css`.
 - `logos/lab.svg` — the lab mark (navy plaque, "AIEL" monogram). The
@@ -24,13 +24,11 @@ apart from each other.
 - `ai-econ-lab/AI_Econ_daioe_months_v2`
 - `ai-econ-lab/AI_Econ_daioe_years_regions` (`development` branch)
 
-Each keeps a local, vendored copy of `_brand.yml` and `logos/lab.svg` (so
-Docker builds and Hugging Face Space deploys stay simple and have no
-runtime dependency on this repo being reachable), kept in sync by a small
-workflow in that app's own repo: `.github/workflows/sync_brand.yml`, which
-runs daily and on demand, fetches this repo's `main` branch content via
-`raw.githubusercontent.com`, and commits only if something actually
-changed.
+Each keeps a local, vendored copy of `_brand.yml` and `logos/lab.svg`,
+kept in sync by a small workflow in that app's own repo:
+`.github/workflows/sync_brand.yml`, which runs daily and on demand,
+fetches this repo's `main` branch content via `raw.githubusercontent.com`,
+and commits only if something actually changed.
 
 ## Adding a new app
 
