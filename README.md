@@ -1,5 +1,35 @@
 # AI-Econ Lab brand
 
+```mermaid
+flowchart TB
+    accTitle: How the brand files reach the apps
+    accDescr: The brand settings and the logo in this repository are copied every day into the years, months and regions repositories. Each live app shows them after its next deployment.
+
+    brand["_brand.yml, logos/lab.svg<br/>in this repository"]:::data
+
+    subgraph sync["sync_brand.yml in each app's repository, every day"]
+        direction LR
+        fetch["fetch both files"]:::step --> commit["commit them<br/>if they changed"]:::step
+    end
+
+    years["Years explorer"]:::result
+    months["Months explorer"]:::result
+    regions["Regions explorer"]:::result
+
+    brand --> sync
+    sync -->|next deployment| years
+    sync -->|next deployment| months
+    sync -->|next deployment| regions
+
+    classDef data fill:#e4e4e4,stroke:#4e4e4e,color:#1a1a1a
+    classDef step fill:#ffffff,stroke:#4e4e4e,color:#1a1a1a
+    classDef result fill:#dccfe9,stroke:#6a408d,color:#1a1a1a
+    style sync fill:none,stroke:#7e7e7e
+    linkStyle default stroke:#7e7e7e
+```
+
+The gray box is the source, white boxes are steps, and purple boxes are the live apps.
+
 The one canonical `_brand.yml` and logo for AI-Econ Lab's Shiny apps, so
 each app reads the same identity instead of hand-edited copies drifting
 apart from each other.
@@ -22,7 +52,7 @@ apart from each other.
 
 - `ai-econ-lab/AI_Econ_daioe_years_v2`
 - `ai-econ-lab/AI_Econ_daioe_months_v2`
-- `ai-econ-lab/AI_Econ_daioe_years_regions` (`development` branch)
+- `ai-econ-lab/AI_Econ_daioe_years_regions`
 
 Each keeps a local, vendored copy of `_brand.yml` and `logos/lab.svg`,
 kept in sync by a small workflow in that app's own repo:
